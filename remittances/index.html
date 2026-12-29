@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remittances</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="titles">
+    <h1>Remittances 2024</h1>
+    <p class="sub">Map: net remittances (received - sent) as a share of GDP. Click a country (or search) to see its details.</p>
+  </div>
+  <div class="search">
+    <input id="search" type="search" list="country-list" placeholder="Search a country…" autocomplete="off" aria-label="Search a country">
+    <datalist id="country-list"></datalist>
+    <button id="clear" title="Clear selection (Esc)">Clear</button>
+  </div>
+</header>
+
+<main>
+  <section id="map-panel" aria-label="World map">
+    <div id="map-wrap"><svg id="map"></svg>
+      <div class="zoom-hint">Scroll to zoom · drag to pan · double-click to reset</div>
+    </div>
+    <div id="map-legend"></div>
+  </section>
+
+  <section id="flow-panel" aria-label="Remittance corridors of the selected country">
+    <div id="flow-header"></div>
+    <div id="flow-wrap"><svg id="flow"></svg></div>
+    <div id="region-legend"></div>
+  </section>
+</main>
+
+<footer>
+  Data: Huckstep &amp; Clemens, CGD updated bilateral remittances matrix (2024), modelled estimates
+  (each country's reported inflow is allocated to senders by migrant stock and income); outflow totals are sums of
+  modelled corridors and can differ from reported outflows (World Bank/KNOMAD, Sept 2025, shown in tooltips).
+  GDP: World Bank WDI 2024. Boundaries: Natural Earth 1:50m. Regions: World Bank.
+</footer>
+
+<div id="tooltip" role="tooltip"></div>
+<script src="vendor/d3.v7.min.js"></script>
+<script src="data/remittances_2024.js"></script>
+<script src="data/world_50m.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
